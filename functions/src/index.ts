@@ -2,6 +2,7 @@ import { initializeApp } from 'firebase-admin/app';
 import { getFirestore } from 'firebase-admin/firestore';
 import { onCall, HttpsError } from 'firebase-functions/v2/https';
 import { defineSecret, defineString } from 'firebase-functions/params';
+import { error as logError } from 'firebase-functions/logger';
 import { isAllowedAccount } from '../../src/app/core/access-policy';
 import { reviewKey, reviewRules, validateFindings, ReviewNote, MonthlyReview } from '../../src/app/core/monthly-review';
 import { instructions, schema, responseText } from './review';
@@ -42,6 +43,8 @@ export const analyzeMonth = onCall({ region: 'asia-south1', invoker: 'public', s
     return null;
   });
   if (cached) return cached;
+  let stage = 'provider-request';
+  let providerStatus: number | undefined;
   try {
     const response = await fetch('https://api.openai.com/v1/responses', {
       method: 'POST', signal: AbortSignal.timeout(140000),
@@ -50,15 +53,29 @@ export const analyzeMonth = onCall({ region: 'asia-south1', invoker: 'public', s
         input: JSON.stringify({ month, rules: reviewRules, notes }), max_output_tokens: 12000,
         text: { format: { type: 'json_schema', name: 'monthly_review', strict: true, schema } } })
     });
-    if (!response.ok) throw Error('Provider unavailable');
+    providerStatus = response.status;
+    if (!response.ok) {
+      const reason = response.status === 401 ? 'ai-credentials'
+        : response.status === 403 || response.status === 404 ? 'ai-model-access'
+        : response.status === 429 ? 'ai-provider-limit'
+        : response.status === 400 ? 'ai-request-config' : 'ai-provider-unavailable';
+      throw new HttpsError('unavailable', 'AI provider request failed.', { reason });
+    }
+    stage = 'validate-response';
     const findings = validateFindings(JSON.parse(responseText(await response.json())), notes);
     const report: MonthlyReview = { month, sourceKey, model: model.value(), generatedAt: new Date().toISOString(), findings };
     // One document per user/month: replace only after the new review is validated.
+    stage = 'save-report';
     await ref.set(report);
     return report;
-  } catch {
+  } catch (error) {
     // Do not log private notes, credentials or provider response bodies.
-    throw new HttpsError('unavailable', 'AI review could not complete. Your previous report is preserved. Try again in a few minutes.');
+    const reason = error instanceof HttpsError ? error.details
+      : { reason: stage === 'validate-response' ? 'ai-invalid-response'
+        : stage === 'save-report' ? 'ai-save-failed'
+        : error instanceof Error && ['TimeoutError', 'AbortError'].includes(error.name) ? 'ai-timeout' : 'ai-provider-unavailable' };
+    logError('Monthly AI review failed', { stage, providerStatus: providerStatus ?? null, details: reason });
+    throw new HttpsError('unavailable', 'AI review could not complete. Your previous report is preserved.', reason);
   } finally {
     // Only release our own lease: an expired request must not unlock a newer one.
     await db.runTransaction(async tx => {

@@ -2,6 +2,25 @@
 .rules-title-row { display: flex; align-items: center; gap: clamp(18px, 4vw, 56px); margin-top: 14px; }
 .rules-title-row h1 { margin: 0; min-width: 0; }
 .discipline-checklist { width: clamp(70px, 9vw, 110px); height: auto; flex-shrink: 0; overflow: visible; }
+.mistake-reminders { display: flex; align-items: center; justify-content: space-around; gap: 12px; flex: 1; margin-left: auto; }
+.mistake-reminder { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+.mistake-reminder svg { width: clamp(64px, 7vw, 100px); overflow: visible; }
+.mistake-reminder span { color: #e4e9ce; font-size: .65rem; font-weight: 700; line-height: 1.4; }
+.fomo-chart { animation: fomo-chase 4s ease-in-out infinite; }
+.revenge-loop { transform-origin: 50px 49px; animation: revenge-reset 5s ease-in-out infinite; }
+.risk-stack { animation: risk-wobble 4.5s ease-in-out infinite; transform-origin: 54px 77px; }
+.mistake-warning { animation: mistake-pause 4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes fomo-chase { 0%, 100% { transform: translateY(2px); } 45%, 60% { transform: translateY(-4px); } }
+@keyframes revenge-reset { 0%, 15%, 85%, 100% { transform: rotate(0deg); } 45%, 60% { transform: rotate(28deg); } }
+@keyframes risk-wobble { 0%, 25%, 75%, 100% { transform: rotate(0deg); } 40% { transform: rotate(-5deg); } 55% { transform: rotate(5deg); } }
+@keyframes mistake-pause { 0%, 65%, 100% { transform: scale(1); } 80% { transform: scale(1.08); } }
+@media (max-width: 1100px) {
+  .rules-title-row { flex-wrap: wrap; gap: 18px; }
+  .mistake-reminders { flex-basis: 100%; justify-content: center; gap: clamp(20px, 6vw, 60px); margin-top: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fomo-chart, .revenge-loop, .risk-stack, .mistake-warning { animation: none; }
+}
 .checklist-board { animation: checklist-float 5s ease-in-out infinite; }
 .rule-check { stroke-dasharray: 1; stroke-dashoffset: 1; animation: checklist-tick 6s ease-in-out infinite; }
 .check-two { animation-name: checklist-tick-two; }

@@ -14,6 +14,22 @@ const notes = [
   { date: '2026-11-01', notes: 'Wanted my money back. Entered without a setup.' },
   { date: '2026-11-02', notes: 'Could not accept being red. Took an unnecessary position.' },
 ];
+test('review failures identify actionable causes without exposing provider messages', () => {
+  for (const [reason, expected] of Object.entries({
+    'ai-credentials': /API key/, 'ai-model-access': /configured model/,
+    'ai-provider-limit': /billing/, 'ai-request-config': /configuration/,
+    'ai-provider-unavailable': /temporarily unavailable/, 'ai-invalid-response': /verified/,
+    'ai-save-failed': /saved/, 'ai-timeout': /too long/,
+  })) {
+    const message = reviewErrorMessage({ code: 'functions/unavailable', details: { reason }, message: 'private provider body' });
+    assert.match(message, expected);
+    assert.match(message, /saved report is preserved/);
+    assert.doesNotMatch(message, /private provider body/);
+  }
+  assert.match(reviewErrorMessage({ code: 'functions/unauthenticated' }), /Sign out and sign in/);
+  assert.match(reviewErrorMessage({ code: 'functions/not-found' }), /deployed/);
+  assert.match(reviewErrorMessage(null), /could not complete/);
+});
 const finding = { title: 'Loss-driven entries', explanation: 'Both notes describe unplanned recovery entries.',
   action: 'Require a fresh setup after a loss.', certainty: 'supported',
   evidence: notes.map(n => ({ date: n.date, quote: n.notes })) };

@@ -22,6 +22,39 @@
         <path d="M83 80 L89 86 L100 73" fill="none" stroke="#f0ca80" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
       </g>
     </svg>
+    <div class="mistake-reminders" aria-label="Trading mistakes to avoid">
+      <div class="mistake-reminder">
+        <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+          <rect x="12" y="18" width="76" height="62" rx="9" fill="#f4edda" stroke="#d4ac68" stroke-width="4" />
+          <path d="M23 32 V68 H77" fill="none" stroke="#a0b6a6" stroke-width="2" />
+          <path class="fomo-chart" d="M27 60 L40 49 L51 54 L72 31 M60 31 H72 V43" fill="none" stroke="#247b59" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+          <g class="mistake-warning"><circle cx="77" cy="76" r="15" fill="#b75c48" stroke="#efc297" stroke-width="2" /><path d="M77 68 V77 M77 83 V84" stroke="#fff2d9" stroke-width="3" stroke-linecap="round" /></g>
+        </svg>
+        <span>No FOMO</span>
+      </div>
+      <div class="mistake-reminder">
+        <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+          <circle cx="50" cy="48" r="32" fill="#234c3d" />
+          <g class="revenge-loop" fill="none" stroke="#d4ac68" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M25 42 A26 26 0 0 1 73 34 L75 23 M73 34 L62 33 M75 55 A26 26 0 0 1 27 65 L25 76 M27 65 L38 66" />
+          </g>
+          <path d="M43 37 V59 M56 37 V59" stroke="#f4edda" stroke-width="6" stroke-linecap="round" />
+          <path d="M71 75 L82 86 M82 75 L71 86" stroke="#e59c83" stroke-width="4" stroke-linecap="round" />
+        </svg>
+        <span>No Revenge trades</span>
+      </div>
+      <div class="mistake-reminder">
+        <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+          <g fill="#d4ac68" stroke="#f0ca80" stroke-width="2">
+            <rect x="15" y="65" width="23" height="12" rx="4" /><rect x="15" y="53" width="23" height="12" rx="4" />
+            <g class="risk-stack"><rect x="43" y="65" width="23" height="12" rx="4" /><rect x="43" y="53" width="23" height="12" rx="4" /><rect x="43" y="41" width="23" height="12" rx="4" /><rect x="43" y="29" width="23" height="12" rx="4" /></g>
+          </g>
+          <path d="M12 23 H75" stroke="#e59c83" stroke-width="3" stroke-dasharray="4 5" stroke-linecap="round" />
+          <g class="mistake-warning"><path d="M77 51 L91 57 V70 Q91 82 77 88 Q63 82 63 70 V57 Z" fill="#23664e" stroke="#a5d7b3" stroke-width="2" /><path d="M71 69 H83" stroke="#f4edda" stroke-width="4" stroke-linecap="round" /></g>
+        </svg>
+        <span>No Oversizing</span>
+      </div>
+    </div>
   </div>
   <p>{{ config.subtitle }} [ <span class="rules-scope">{{ config.scope }}</span> ]</p>
   <div class="rules-mantra"><span aria-hidden="true">✦</span> <strong>{{ config.reminder }}</strong></div>

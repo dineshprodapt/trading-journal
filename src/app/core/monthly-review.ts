@@ -14,6 +14,25 @@ export function reviewErrorMessage(error: unknown): string {
   if (value?.code === 'functions/resource-exhausted') return value.details?.reason === 'daily-limit'
     ? 'You have used all 10 analysis attempts for today. The limit resets at 5:30 AM India time (midnight UTC).'
     : 'Analysis is temporarily rate-limited. Please wait and retry.';
+  const reasons: Record<string, string> = {
+    'ai-credentials': 'The AI service rejected its API key. Update the server API key and redeploy the review function.',
+    'ai-model-access': 'The AI service cannot access the configured model. Check the server model setting and API project permissions.',
+    'ai-provider-limit': 'The AI provider is rate-limited or has run out of quota. Check API billing and usage limits before retrying.',
+    'ai-request-config': 'The AI service rejected the review configuration. Check the review function configuration.',
+    'ai-provider-unavailable': 'The AI provider could not be reached or is temporarily unavailable. Try again in a few minutes.',
+    'ai-invalid-response': 'The AI response could not be verified against your notes. Please retry the review.',
+    'ai-save-failed': 'The review could not be saved. Please retry in a few minutes.',
+    'ai-timeout': 'The AI review took too long. Please retry in a few minutes.',
+  };
+  const codes: Record<string, string> = {
+    'functions/unauthenticated': 'Your sign-in has expired. Sign out and sign in again to review your notes.',
+    'functions/permission-denied': 'This account does not have permission to run AI reviews.',
+    'functions/not-found': 'The AI review service was not found. Check that the review function is deployed in asia-south1.',
+    'functions/deadline-exceeded': 'The AI review took too long. Please retry in a few minutes.',
+    'functions/failed-precondition': 'This month needs 1–31 nonblank notes, each no longer than 2,000 characters.',
+  };
+  const message = reasons[value?.details?.reason ?? ''] ?? codes[value?.code ?? ''];
+  if (message) return `${message} Any saved report is preserved.`;
   return 'AI review could not complete. Check your connection and AI setup, then retry. Any saved report is preserved.';
 }
 export interface Finding {

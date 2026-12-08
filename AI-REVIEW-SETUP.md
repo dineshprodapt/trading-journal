@@ -31,7 +31,13 @@ No cloud deployment, billing activation or live model evaluation is implied by l
 - The old phrase detector remains in an explicitly labeled collapsed section; it is never presented as AI output. Demo mode cannot call paid analysis.
 - Rules are compiled from [trading-rules.config.ts](src/app/core/trading-rules.config.ts). Redeploy both backend and frontend when these rules or [access-policy.ts](src/app/core/access-policy.ts) change; keep Firestore rules in sync with account access.
 
-## Validation
+## Troubleshooting review failures
+
+Deploy both the function and frontend to get specific failure messages. API key failures require updating `OPENAI_API_KEY` and redeploying the function; provider quota failures require checking API billing and usage limits (separate from the app's ten-attempt limit). Model access failures require checking `REVIEW_MODEL` and the API project's permissions.
+
+Read backend diagnostics with `npx.cmd firebase functions:log --only analyzeMonth --lines 30 --project trading-journal-55b0f`. A `Monthly AI review failed` entry records only the processing stage, HTTP status and a safe reason. Notes, API keys and provider response bodies are not logged. Older deployments discard these details, so their generic error alone cannot identify the cause. Invalid responses are still rejected without replacing a saved report.
+
+## Validation commands
 
 ```powershell
 npm.cmd test
