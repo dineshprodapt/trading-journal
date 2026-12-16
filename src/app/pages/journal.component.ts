@@ -18,6 +18,7 @@ import {
   money,
   monthLabel,
   today,
+  yesterday,
   toPaise,
 } from '../core/journal.model';
 import { ExportService } from '../core/export.service';
@@ -81,7 +82,7 @@ export class JournalComponent {
   editing = signal<Entry | null>(null);
   deleting = signal<Entry | null>(null);
   form = this.fb.group({
-    date: [today(), [Validators.required]],
+    date: [yesterday(), [Validators.required]],
     startingCapital: this.fb.control<number | null>(null, [
       Validators.min(0),
       Validators.max(1e10),
@@ -267,7 +268,7 @@ export class JournalComponent {
   add() {
     this.editing.set(null);
     this.form.reset({
-      date: today(),
+      date: yesterday(),
       startingCapital: null,
       pnl: null,
       notes: '',

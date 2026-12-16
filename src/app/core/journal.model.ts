@@ -45,6 +45,11 @@ export function today(): string {
   }).formatToParts(new Date());
   return ['year', 'month', 'day'].map((t) => parts.find((p) => p.type === t)!.value).join('-');
 }
+export function yesterday(): string {
+  const date = new Date(today() + 'T00:00:00Z');
+  date.setUTCDate(date.getUTCDate() - 1);
+  return date.toISOString().slice(0, 10);
+}
 export function validateEntry(e: Entry): void {
   if (
     !/^\d{4}-\d{2}-\d{2}$/.test(e.date) ||
