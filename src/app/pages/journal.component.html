@@ -168,7 +168,7 @@
           </select></label
         >
       </div>
-      <div class="row g-3 mb-4">
+      <div class="row g-3 mb-4 overview-metrics">
         <div class="col-12 col-sm-6 col-xl-3">
           <section class="metric-card featured palette-graphite">
             <p>NET PROFIT / LOSS</p>
@@ -195,11 +195,39 @@
             <h2>
               {{ metrics().winRate === null ? '—' : (metrics().winRate | number: '1.1-1') + '%' }}
             </h2>
-            <small
-              >{{ metrics().wins }} profit · {{ metrics().losses }} loss ·
-              {{ metrics().flat }} flat</small
-            >
+            <small class="trading-day-counts">
+              <!-- <span>Trading Days:</span> -->
+              <span><strong class="positive">{{ metrics().wins }}</strong> profit</span>
+              <span aria-hidden="true">·</span>
+              <span><strong class="negative">{{ metrics().losses }}</strong> loss</span>
+              <span aria-hidden="true">·</span>
+              <span><strong class="flat-day-count">{{ metrics().flat }}</strong> flat</span>
+            </small>
             <app-metric-animation kind="rate" [rate]="metrics().winRate" />
+          </section>
+        </div>
+        <div class="col-12 col-sm-6 col-xl-3">
+          <section class="metric-card palette-lavender monthly-win-rate" aria-label="Monthly win rate">
+            <p><label for="win-rate-month">MONTHLY WIN RATE</label></p>
+            <select id="win-rate-month" class="form-select form-select-sm mb-2" aria-label="Monthly win rate month"
+              [ngModel]="winRateMonth()" (ngModelChange)="winRateMonth.set($event)">
+              @for (m of winRateMonths(); track m) {
+                <option [value]="m">{{ monthLabel(m) }}</option>
+              }
+            </select>
+            <div aria-live="polite">
+              <h2>{{ monthlyWinRate().winRate === null ? '—' : (monthlyWinRate().winRate | number: '1.1-1') + '%' }}</h2>
+              <small class="trading-day-counts">
+                <span><strong class="positive">{{ monthlyWinRate().wins }}</strong> profit</span>
+                <span aria-hidden="true">·</span>
+                <span><strong class="negative">{{ monthlyWinRate().losses }}</strong> loss</span>
+                <span aria-hidden="true">·</span>
+                <span><strong class="flat-day-count">{{ monthlyWinRate().flat }}</strong> flat</span>
+              </small>
+              @if (monthlyWinRate().days === 0) {
+                <small class="d-block">No entries this month</small>
+              }
+            </div>
           </section>
         </div>
         <div class="col-12 col-sm-6 col-xl-3">

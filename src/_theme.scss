@@ -39,10 +39,11 @@ html[data-bs-theme='dark'] {
     background: rgb(43, 34, 46);
     border-color: rgb(76, 57, 82);
   }
-  .metric-card.palette-graphite { background: rgb(38, 40, 42); border-color: rgb(68, 72, 76); }
+  .metric-card.palette-graphite { background: #193d2b; border-color: #386c4c; }
   .metric-card.palette-charcoal { background: rgb(48, 50, 48); border-color: rgb(78, 82, 78); }
   .metric-card.palette-teal { background: rgb(24, 48, 48); border-color: rgb(47, 80, 80); }
   .metric-card.palette-olive { background: rgb(43, 46, 34); border-color: rgb(75, 81, 57); }
+  .metric-card.palette-lavender { background: #32283e; border-color: #614775; }
   .positive, .chart-key { color: #80d2b1 !important; }
   .metric-card.featured h2:not(.negative) { color: #74dfac; }
   .negative { color: #ff969e !important; }

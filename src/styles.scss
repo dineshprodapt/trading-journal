@@ -189,6 +189,13 @@ html[data-bs-theme='dark'] .streak-badge[data-kind='loss'] strong { color: #ee9b
 .metric-card.palette-charcoal h2 { color: #a64732; }
 .metric-card.palette-teal h2 { color: #176d9a; }
 .metric-card.palette-olive h2 { color: #906309; }
+.metric-card.palette-lavender h2 { color: #7043a0; }
+html:not([data-bs-theme='dark']) .metric-card.palette-graphite { background: #dcf2e3; border-color: #abd4b8; }
+html:not([data-bs-theme='dark']) .metric-card.palette-charcoal { background: #fbede7; border-color: #e7c6b9; }
+html:not([data-bs-theme='dark']) .metric-card.palette-teal { background: #e5f2f5; border-color: #badbe2; }
+html:not([data-bs-theme='dark']) .metric-card.palette-olive { background: #f5f1dc; border-color: #ded4a3; }
+html:not([data-bs-theme='dark']) .metric-card.palette-lavender { background: #f0e9f8; border-color: #d6c3e8; }
+html[data-bs-theme='dark'] .metric-card.palette-lavender h2 { color: #d0adf2; }
 html[data-bs-theme='dark'] .metric-card.palette-charcoal h2 { color: #f2a58d; }
 html[data-bs-theme='dark'] .metric-card.palette-teal h2 { color: #85c9f4; }
 html[data-bs-theme='dark'] .metric-card.palette-olive h2 { color: #f0ca80; }
@@ -442,6 +449,20 @@ app-trading-rules .rule-card .rule-green { color: #357000; }
 .period-picker select {
   min-width: 150px;
 }
+@media (min-width: 1400px) {
+  .overview-metrics > div { width: 20%; }
+}
+.monthly-win-rate .form-select { max-width: 100%; }
+.trading-day-counts { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; line-height: 1.7; }
+.trading-day-counts > span { white-space: nowrap; }
+.trading-day-counts strong { font-weight: 700; }
+.flat-day-count { color: var(--ink); }
+.overview-metrics .metric-card { height: 100%; }
+.overview-metrics .metric-card p { font-size: .72rem; }
+.overview-metrics .metric-card h2 { font-size: 1.85rem; overflow-wrap: anywhere; }
+.overview-metrics .metric-card small { font-size: .78rem; }
+.overview-metrics .metric-card .ratio-value { font-size: 1.65rem; }
+.overview-metrics .form-select { font-size: .9rem; }
 .metric-card {
   padding: 22px;
   border: 1px solid var(--line);

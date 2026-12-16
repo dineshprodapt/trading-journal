@@ -114,6 +114,9 @@ export class JournalComponent {
   );
   period = computed(() => this.all().filter((e) => !this.month() || e.month === this.month()));
   metrics = computed(() => summary(this.period()));
+  winRateMonth = signal(today().slice(0, 7));
+  winRateMonths = computed(() => [...new Set([...this.months(), today().slice(0, 7)])].sort());
+  monthlyWinRate = computed(() => monthlyRows(this.all(), [this.winRateMonth()])[0]);
   monthly = computed(() =>
     monthlyRows(this.period(), this.month() ? [this.month()] : this.months()),
   );
